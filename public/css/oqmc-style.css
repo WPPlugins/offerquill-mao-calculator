@@ -1,0 +1,187 @@
+/* Offerquill MAO Calculator - Front-end styles (all rules are scoped to .oqmc-wrap) */
+.oqmc-wrap {
+  --oqmc-primary: #0d9488;
+  max-width: 736px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+  box-sizing: border-box;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+.oqmc-wrap *,
+.oqmc-wrap *::before,
+.oqmc-wrap *::after {
+  box-sizing: border-box;
+}
+
+.oqmc-wrap .oqmc-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.oqmc-wrap .oqmc-title {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.oqmc-wrap .oqmc-subtitle {
+  margin: 0.75rem 0 0;
+  font-size: 16px;
+  color: #64748b;
+  line-height: 1.3;
+}
+@media (min-width: 768px) {
+  .oqmc-wrap .oqmc-title {
+    font-size: 3rem;
+  }
+  .oqmc-wrap .oqmc-subtitle {
+    font-size: 20px;
+  }
+}
+
+.oqmc-wrap .oqmc-card {
+  background-color: #fff;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  padding: 2rem 1rem;
+}
+@media (min-width: 768px) {
+  .oqmc-wrap .oqmc-card {
+    padding: 3rem;
+  }
+}
+
+.oqmc-wrap .oqmc-divider {
+  margin: 2rem 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+  display: block;
+}
+
+/* Fields */
+.oqmc-wrap .oqmc-field {
+  margin-bottom: 28px;
+}
+.oqmc-wrap .oqmc-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+  letter-spacing: 0.025em;
+  margin-bottom: 0.5rem;
+}
+
+.oqmc-wrap .oqmc-input-wrap,
+.oqmc-wrap .oqmc-stepper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 0.625rem;
+  overflow: hidden;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+.oqmc-wrap .oqmc-input-wrap:focus-within,
+.oqmc-wrap .oqmc-stepper:focus-within {
+  border-color: var(--oqmc-primary);
+}
+
+.oqmc-wrap .oqmc-prefix {
+  padding-left: 1rem;
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+.oqmc-wrap .oqmc-input {
+  border: none;
+  box-shadow: none;
+  height: 46px;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  padding: 0.55rem 0.75rem;
+  font-size: 16px;
+  color: #1e293b;
+  outline: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.oqmc-wrap .oqmc-input::-webkit-outer-spin-button,
+.oqmc-wrap .oqmc-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.oqmc-wrap .oqmc-input-center {
+  text-align: center;
+  flex: 1;
+  font-weight: 700;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.oqmc-wrap .oqmc-step-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  width: 60px;
+  height: 48px;
+  line-height: 1;
+  padding: 0.875rem 1.25rem;
+  color: #64748b;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+}
+.oqmc-wrap .oqmc-step-btn:hover,
+.oqmc-wrap .oqmc-step-btn:focus {
+  color: var(--oqmc-primary);
+  background-color: #f8fafc;
+}
+
+/* Result cards */
+.oqmc-wrap .oqmc-result-card {
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(13, 148, 136, 0.18);
+  background-color: rgba(13, 148, 136, 0.06);
+  transition: all 0.15s ease-in-out;
+}
+@supports (background: color-mix(in srgb, red 5%, white)) {
+  .oqmc-wrap .oqmc-result-card {
+    border-color: color-mix(in srgb, var(--oqmc-primary) 18%, transparent);
+    background-color: color-mix(in srgb, var(--oqmc-primary) 6%, #fff);
+  }
+}
+.oqmc-wrap .oqmc-result-card--secondary,
+.oqmc-wrap .oqmc-ws-card {
+  margin-bottom: 0;
+}
+
+.oqmc-wrap .oqmc-result-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #334155;
+  font-weight: 700;
+}
+.oqmc-wrap .oqmc-result-value {
+  color: var(--oqmc-primary);
+  letter-spacing: -1px;
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 768px) {
+  .oqmc-wrap .oqmc-result-value {
+    font-size: 30px;
+  }
+}
+.oqmc-wrap .oqmc-result-value.oqmc-negative {
+  color: #e53e3e;
+}
